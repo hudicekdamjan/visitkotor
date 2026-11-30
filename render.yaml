@@ -1,0 +1,17 @@
+# Render Blueprint: render.com → New → Blueprint → pick this repository → Apply.
+services:
+  - type: web
+    name: visitkotor
+    runtime: node
+    plan: free # sleeps after 15 min idle; "starter" stays awake
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /en
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Test preview: keeps the site out of Google. Delete this variable at launch.
+      - key: SITE_PREVIEW
+        value: "1"
+      # Paywall stays off until Monri is live. At that point add PAYWALL=on and a long random ACCESS_SECRET.
